@@ -93,6 +93,21 @@ object Telegram {
         }
     }
 
+    /** Nombre de usuario del bot (sin @), o null si no se puede consultar. */
+    suspend fun botUsername(token: String): String? = withContext(Dispatchers.IO) {
+        val r = call(token, "getMe", emptyMap()) ?: return@withContext null
+        r.optJSONObject("result")?.optString("username")?.ifBlank { null }
+    }
+
+    /** Registra el menú «/» del bot con el nombre de la persona, para distinguir bots en el grupo. */
+    suspend fun setCommands(token: String, name: String): Boolean = withContext(Dispatchers.IO) {
+        val cmds = org.json.JSONArray()
+            .put(JSONObject().put("command", "estado").put("description", "Cómo va $name hoy"))
+            .put(JSONObject().put("command", "animo").put("description", "Mandar ánimos a $name (/animo y tu mensaje)"))
+            .put(JSONObject().put("command", "ayuda").put("description", "Cómo funciona el bot de $name"))
+        call(token, "setMyCommands", mapOf("commands" to cmds.toString()))?.optBoolean("ok") == true
+    }
+
     /** Siguiente offset tras los mensajes ya pendientes (para no tratar mensajes antiguos como ánimos). */
     suspend fun latestOffset(token: String): Long = withContext(Dispatchers.IO) {
         val r = call(token, "getUpdates", mapOf("timeout" to "0")) ?: return@withContext 0L

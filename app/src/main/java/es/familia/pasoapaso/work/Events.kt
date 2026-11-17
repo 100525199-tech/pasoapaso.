@@ -187,6 +187,10 @@ object Events {
                         Telegram.send(statusText())
                         continue
                     }
+                    "/ayuda", "/start", "/help" -> {
+                        Telegram.send(helpText())
+                        continue
+                    }
                     "/animo", "/ánimo" -> {
                         if (rest.isEmpty()) continue
                         addCheer(ctx, m.from, rest, notifId++)
@@ -212,6 +216,16 @@ object Events {
             while (cheers.size > 60) cheers.removeAt(0)
         }
         Notifier.show(ctx, id, Notifier.CH_FAM, "💌 Mensaje de $from", clean)
+    }
+
+    fun helpText(): String {
+        val s = Repo.state
+        val bot = if (s.tgBotUser.isNotBlank()) "@${s.tgBotUser}" else "este bot"
+        return "👋 Soy $bot, el bot de los pasos de ${s.name}.\n\n" +
+            "💌 Para mandarle ánimos a ${s.name}: responde a cualquiera de mis mensajes, o escribe /animo seguido del mensaje.\n" +
+            "📊 Para ver cómo va: /estado\n\n" +
+            "Si en el grupo hay varios bots (uno por persona), toca «/» y elige el comando que lleva el nombre de ${s.name}, " +
+            "o responde a un mensaje de $bot."
     }
 
     fun statusText(): String {

@@ -46,6 +46,7 @@ class AppState {
     var tgToken = ""
     var tgChatId = ""
     var tgChatTitle = ""
+    var tgBotUser = ""
     var tgOffset = 0L
     var familyAlerts = true
 
@@ -86,6 +87,7 @@ class AppState {
         put("tgToken", tgToken)
         put("tgChatId", tgChatId)
         put("tgChatTitle", tgChatTitle)
+        put("tgBotUser", tgBotUser)
         put("tgOffset", tgOffset)
         put("familyAlerts", familyAlerts)
         put("lastSync", lastSync)
@@ -150,6 +152,7 @@ class AppState {
             s.tgToken = o.optString("tgToken", "")
             s.tgChatId = o.optString("tgChatId", "")
             s.tgChatTitle = o.optString("tgChatTitle", "")
+            s.tgBotUser = o.optString("tgBotUser", "")
             s.tgOffset = o.optLong("tgOffset", 0L)
             s.familyAlerts = o.optBoolean("familyAlerts", true)
             s.lastSync = o.optLong("lastSync", 0L)

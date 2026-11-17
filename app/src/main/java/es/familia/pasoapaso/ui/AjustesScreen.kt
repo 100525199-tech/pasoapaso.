@@ -169,12 +169,15 @@ fun AjustesScreen(r: Calc, onBack: () -> Unit) {
                             } else {
                                 val g = groups.last()
                                 val off = Telegram.latestOffset(token)
-                                Repo.update { tgToken = token; tgChatId = g.id; tgChatTitle = g.title; tgOffset = off }
+                                val user = Telegram.botUsername(token) ?: ""
+                                Repo.update { tgToken = token; tgChatId = g.id; tgChatTitle = g.title; tgOffset = off; tgBotUser = user }
+                                Telegram.setCommands(token, Repo.state.name)
+                                val nm = Repo.state.name
                                 val ok = Telegram.send(
-                                    "👋 ¡Hola, familia! Soy el bot de Paso a Paso de ${Repo.state.name}.\n" +
-                                        "Aquí os avisaré cuando cumpla su reto de pasos, si va justa por la noche y si gana o pierde la ${Repo.state.cheatName}.\n\n" +
-                                        "💌 Para mandarle ánimos: responded a mis mensajes, o escribid /animo seguido del mensaje. Le llegará al móvil.\n" +
-                                        "📊 Escribid /estado para ver cómo va."
+                                    "👋 ¡Hola, familia! Soy ${if (user.isNotBlank()) "@$user" else "el bot"}, el bot de los pasos de $nm.\n" +
+                                        "Os avisaré cuando $nm cumpla su reto, si va justo de pasos por la noche y si gana o pierde la ${Repo.state.cheatName}.\n\n" +
+                                        "💌 Para mandarle ánimos a $nm: responded a mis mensajes, o escribid /animo seguido del mensaje. Le llegará al móvil.\n" +
+                                        "📊 Para ver cómo va: /estado (tocad «/» y elegid el de $nm si hay varios bots)."
                                 )
                                 tgMsg = if (ok) "✅ Conectado a «${g.title}». Mirad el grupo: os he saludado." else "⚠️ Encontré «${g.title}» pero no pude escribir en él."
                             }
