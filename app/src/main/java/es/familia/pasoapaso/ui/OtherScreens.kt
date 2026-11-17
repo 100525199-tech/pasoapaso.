@@ -445,9 +445,9 @@ fun PremiosScreen(r: Calc, onSettings: () -> Unit) {
         item {
             CardBox {
                 H3("Tienda")
-                ShopRow("🛡️", "Escudo", "Salva un día fallado: no pierdes la racha ni la ${s.cheatName}. Tienes ${r.shieldStock}.", 300, r.balance) {
-                    UiBus.confirm = ConfirmData("🛡️", "Comprar un escudo", "Cuesta 300 puntos. Te quedarán ${fmt(r.balance - 300)}.", "Comprar") {
-                        Repo.update { purchases.add(Purchase(LocalDate.now().toString(), "shield", "Escudo", "🛡️", 300)) }
+                ShopRow("🛡️", "Escudo", "Salva un día fallado: no pierdes la racha ni la ${s.cheatName}. Tienes ${r.shieldStock}.", Content.SHIELD_COST, r.balance) {
+                    UiBus.confirm = ConfirmData("🛡️", "Comprar un escudo", "Cuesta ${fmt(Content.SHIELD_COST)} puntos (unos 4-5 días de reto). Te quedarán ${fmt(r.balance - Content.SHIELD_COST)}.", "Comprar") {
+                        Repo.update { purchases.add(Purchase(LocalDate.now().toString(), "shield", "Escudo", "🛡️", Content.SHIELD_COST)) }
                         UiBus.celebrate("🛡️", "¡Escudo comprado!", "Úsalo cuando falles un día para salvar la ${s.cheatName}.")
                     }
                 }

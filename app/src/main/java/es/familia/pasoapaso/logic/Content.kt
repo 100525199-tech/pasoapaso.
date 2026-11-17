@@ -13,6 +13,9 @@ data class Stats(
 data class Ach(val id: String, val icon: String, val title: String, val desc: String, val test: (Stats) -> Boolean)
 
 object Content {
+    /** Precio del escudo: lo que se gana en unos 4-5 días cumpliendo el reto (100 + racha + cofre ≈ 230-310 al día). */
+    const val SHIELD_COST = 1200
+
     val LEVELS = listOf(
         Level(0, "Principiante", "🌱"), Level(500, "Paseante", "🚶‍♀️"), Level(1500, "Caminante", "👟"),
         Level(3000, "Andarina", "🌼", "Andarín"), Level(5000, "Senderista", "🥾"), Level(8000, "Exploradora", "🧭", "Explorador"),
