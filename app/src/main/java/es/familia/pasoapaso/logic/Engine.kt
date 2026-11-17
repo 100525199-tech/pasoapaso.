@@ -52,7 +52,7 @@ data class Calc(
     val unopenedChests: List<LocalDate>,
     val levelInfo: Level,
     val nextLevel: Level?
-}
+)
 
 object Engine {
 
