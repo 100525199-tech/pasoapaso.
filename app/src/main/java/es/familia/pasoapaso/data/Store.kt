@@ -28,7 +28,8 @@ class AppState {
     var targetWeight: Double? = null
     var rewards: MutableList<Reward> = mutableListOf(
         Reward("r1", "🎬", "Elegir la peli o la serie del finde", 1500),
-        Reward("r2", "🥐", "Desayuno fuera", 2500),
+        Reward("r2", "🧺", "Un día libre de tareas de casa", 3000),
+        Reward("r5", "🥾", "Excursión en familia por una ruta bonita", 4500),
         Reward("r3", "💆‍♀️", "Masaje o tarde de spa", 6000),
         Reward("r4", "👟", "Zapatillas o ropa deportiva nueva", 12000)
     )
@@ -116,14 +117,24 @@ class AppState {
             s.targetWeight = if (o.isNull("targetWeight")) null else o.optDouble("targetWeight")
             o.optJSONArray("rewards")?.let { a ->
                 // Precios antiguos de los premios por defecto -> precios nuevos (escudo a 1.200)
-                val upgrade = mapOf("r1" to (800 to 1500), "r2" to (1200 to 2500), "r3" to (3000 to 6000), "r4" to (5000 to 12000))
+                // Los premios de comida se cambian por premios que refuerzan el hábito (la comida libre ya es el premio de comida).
+                val upgrade = mapOf("r1" to (800 to 1500), "r3" to (3000 to 6000), "r4" to (5000 to 12000))
                 val list = mutableListOf<Reward>()
                 for (i in 0 until a.length()) {
                     val r = a.getJSONObject(i)
                     val id = r.optString("id")
                     var cost = r.optInt("cost", 1000)
+                    var name = r.optString("name")
+                    var emoji = r.optString("e", "🎁")
                     upgrade[id]?.let { (old, new) -> if (cost == old) cost = new }
-                    list.add(Reward(id, r.optString("e", "🎁"), r.optString("name"), cost))
+                    if (id == "r2" && name == "Desayuno fuera") {
+                        name = "Un día libre de tareas de casa"; emoji = "🧺"; cost = 3000
+                    }
+                    list.add(Reward(id, emoji, name, cost))
+                }
+                if (list.any { it.id == "r2" } && list.none { it.id == "r5" }) {
+                    val at = list.indexOfFirst { it.id == "r2" } + 1
+                    list.add(at, Reward("r5", "🥾", "Excursión en familia por una ruta bonita", 4500))
                 }
                 s.rewards = list
             }

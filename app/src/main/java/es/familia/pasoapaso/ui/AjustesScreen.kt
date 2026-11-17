@@ -251,7 +251,7 @@ fun AjustesScreen(r: Calc, onBack: () -> Unit) {
         item {
             CardBox {
                 H3("🎁 Premios de la tienda")
-                Body("Pon premios que le hagan ilusión. Como referencia: cumpliendo el reto se ganan unos 1.700-2.100 puntos por semana, y el escudo cuesta ${fmt(Content.SHIELD_COST)}.", color = Muted, size = 14)
+                Body("Pon premios que le hagan ilusión y que no sean comida (la comida libre ya es ese premio): planes, mimos o cosas para caminar. Como referencia: cumpliendo el reto se ganan unos 1.700-2.100 puntos por semana, y el escudo cuesta ${fmt(Content.SHIELD_COST)}.", color = Muted, size = 14)
                 rewards.forEachIndexed { i, rw ->
                     Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                         TextIn(rw.emoji, { v -> rewards[i] = rw.copy(emoji = v.take(4)) }, "", Modifier.width(64.dp))
