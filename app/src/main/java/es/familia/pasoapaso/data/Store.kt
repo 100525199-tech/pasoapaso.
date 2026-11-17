@@ -15,6 +15,7 @@ data class Cheer(val date: String, val ts: Long, val from: String, val text: Str
 class AppState {
     var setupDone = false
     var name = "Mamá"
+    var female = true
     var startDate: LocalDate = LocalDate.now()
     var startSteps = 3000
     var maxSteps = 9000
@@ -55,6 +56,7 @@ class AppState {
     fun toJson(): JSONObject = JSONObject().apply {
         put("setupDone", setupDone)
         put("name", name)
+        put("female", female)
         put("startDate", startDate.toString())
         put("startSteps", startSteps)
         put("maxSteps", maxSteps)
@@ -102,6 +104,7 @@ class AppState {
             }
             s.setupDone = o.optBoolean("setupDone", false)
             s.name = o.optString("name", s.name)
+            s.female = o.optBoolean("female", true)
             s.startDate = try { LocalDate.parse(o.optString("startDate")) } catch (e: Exception) { LocalDate.now() }
             s.startSteps = o.optInt("startSteps", s.startSteps)
             s.maxSteps = o.optInt("maxSteps", s.maxSteps)

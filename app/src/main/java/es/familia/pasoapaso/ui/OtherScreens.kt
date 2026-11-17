@@ -147,7 +147,7 @@ fun ProgresoScreen(r: Calc, onSettings: () -> Unit) {
         // Nivel
         item {
             val l = r.levelInfo
-            val n = Content.LEVELS.getOrNull(r.level + 1)
+            val n = r.nextLevel
             CardBox {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(l.emoji, fontSize = 46.sp)

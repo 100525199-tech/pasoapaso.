@@ -91,7 +91,7 @@ object Events {
                 if (tg) Telegram.send(
                     "🎉 $name ha cumplido el reto del día ${t.idx}: ${fmt(t.steps)} pasos (reto: ${fmt(t.goal)}).\n" +
                         "🔥 Racha: ${r.curStreak} ${if (r.curStreak == 1) "día" else "días"} · ${r.levelInfo.emoji} ${r.levelInfo.name}\n" +
-                        "¡Felicitadla respondiendo a este mensaje! 👏"
+                        "¡Mandadle la enhorabuena respondiendo a este mensaje! 👏"
                 )
             }
         }

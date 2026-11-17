@@ -49,9 +49,9 @@ data class Calc(
     val achCount: Int,
     val level: Int,
     val shieldStock: Int,
-    val unopenedChests: List<LocalDate>
-) {
-    val levelInfo: Level get() = Content.LEVELS[level]
+    val unopenedChests: List<LocalDate>,
+    val levelInfo: Level,
+    val nextLevel: Level?
 }
 
 object Engine {
@@ -212,7 +212,9 @@ object Engine {
             earned = earned, spent = spent, balance = earned - spent, total = total, km = km, completed = completed,
             startW = startW, lastW = lastW, lost = lost, nextGoal = nextGoal, lastEased = lastEased,
             cheat = cheat, cheatsWon = won, cheatsLost = lostC, ach = ach, achCount = achCount,
-            level = lvl, shieldStock = stock, unopenedChests = unopened
+            level = lvl, shieldStock = stock, unopenedChests = unopened,
+            levelInfo = Content.level(lvl, s.female),
+            nextLevel = if (lvl + 1 < Content.LEVELS.size) Content.level(lvl + 1, s.female) else null
         )
     }
 }

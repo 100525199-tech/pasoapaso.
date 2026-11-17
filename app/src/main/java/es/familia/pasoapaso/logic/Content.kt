@@ -3,7 +3,7 @@ package es.familia.pasoapaso.logic
 import java.time.LocalDate
 import java.util.Locale
 
-data class Level(val min: Int, val name: String, val emoji: String)
+data class Level(val min: Int, val name: String, val emoji: String, val nameM: String = name)
 data class Stop(val km: Int, val name: String, val note: String)
 data class Pace(val id: String, val k: Int, val label: String, val desc: String)
 data class Stats(
@@ -15,8 +15,8 @@ data class Ach(val id: String, val icon: String, val title: String, val desc: St
 object Content {
     val LEVELS = listOf(
         Level(0, "Principiante", "🌱"), Level(500, "Paseante", "🚶‍♀️"), Level(1500, "Caminante", "👟"),
-        Level(3000, "Andarina", "🌼"), Level(5000, "Senderista", "🥾"), Level(8000, "Exploradora", "🧭"),
-        Level(12000, "Montañera", "⛰️"), Level(17000, "Peregrina", "🐚"), Level(23000, "Incansable", "⚡"),
+        Level(3000, "Andarina", "🌼", "Andarín"), Level(5000, "Senderista", "🥾"), Level(8000, "Exploradora", "🧭", "Explorador"),
+        Level(12000, "Montañera", "⛰️", "Montañero"), Level(17000, "Peregrina", "🐚", "Peregrino"), Level(23000, "Incansable", "⚡"),
         Level(30000, "Leyenda", "👑")
     )
 
@@ -48,13 +48,13 @@ object Content {
     val TIPS = listOf(
         "Unos zapatos cómodos con buena suela marcan la diferencia.",
         "Caminar 10–15 minutos después de comer ayuda a la digestión.",
-        "Llama a una amiga y camináis \"juntas\" por teléfono: el tiempo vuela.",
+        "Llama a alguien mientras caminas: hablando, el tiempo vuela.",
         "Lleva una botella de agua, sobre todo si hace calor.",
         "Divide los pasos: un paseo por la mañana y otro por la tarde cuenta igual.",
         "Sube por las escaleras en vez del ascensor cuando puedas.",
         "Bájate una parada antes del autobús o aparca un poco más lejos.",
         "Pon tu música o un pódcast favorito solo para cuando camines.",
-        "Camina erguida, con los hombros relajados y braceando suave.",
+        "Camina con la espalda recta, los hombros relajados y braceando suave.",
         "Si un día cuesta, sal solo 5 minutos: casi siempre acabas haciendo más.",
         "Hablar por teléfono andando por casa también suma pasos.",
         "Un paseo al sol por la mañana ayuda a dormir mejor por la noche.",
@@ -137,6 +137,12 @@ object Content {
     fun fmt1(d: Double): String {
         val r = Math.round(d * 10) / 10.0
         return if (r == Math.floor(r)) r.toLong().toString() else String.format(ES, "%.1f", r)
+    }
+
+    /** Nivel con el nombre en femenino o masculino. */
+    fun level(i: Int, female: Boolean): Level {
+        val l = LEVELS[i]
+        return if (female) l else l.copy(name = l.nameM)
     }
 
     fun cap(s: String): String = s.replaceFirstChar { it.uppercase() }

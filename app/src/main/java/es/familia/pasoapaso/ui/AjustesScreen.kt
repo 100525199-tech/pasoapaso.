@@ -59,6 +59,7 @@ fun AjustesScreen(r: Calc, onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
 
     var name by remember { mutableStateOf(s.name) }
+    var female by remember { mutableStateOf(if (s.female) "f" else "m") }
     var startSteps by remember { mutableStateOf(s.startSteps.toString()) }
     var maxSteps by remember { mutableStateOf(s.maxSteps.toString()) }
     var pace by remember { mutableStateOf(s.pace) }
@@ -117,7 +118,7 @@ fun AjustesScreen(r: Calc, onBack: () -> Unit) {
             CardBox {
                 H3("🔔 Avisos en el móvil")
                 Body(
-                    "La app avisa por la mañana (reto desbloqueado), por la tarde si va justa, a las 20:30 si falta, " +
+                    "La app avisa por la mañana (reto desbloqueado), por la tarde si va justo de pasos, a las 20:30 si falta, " +
                         "y cuando llega un mensaje de la familia.",
                     Modifier.padding(vertical = 6.dp), size = 15
                 )
@@ -209,6 +210,8 @@ fun AjustesScreen(r: Calc, onBack: () -> Unit) {
             CardBox {
                 H3("🎯 El reto")
                 TextIn(name, { name = it }, "Nombre", Modifier.fillMaxWidth().padding(top = 8.dp))
+                Body("Textos y niveles en", Modifier.padding(top = 12.dp, bottom = 6.dp), bold = true)
+                Choice(listOf("f" to "Femenino", "m" to "Masculino"), female) { female = it }
                 Body("Reto inicial", Modifier.padding(top = 12.dp, bottom = 6.dp), bold = true)
                 Choice(listOf(1500, 2000, 2500, 3000, 3500, 4000, 5000, 6000).map { it.toString() to fmt(it) }, startSteps) { startSteps = it }
                 Body("Reto máximo", Modifier.padding(top = 12.dp, bottom = 6.dp), bold = true)
@@ -229,6 +232,7 @@ fun AjustesScreen(r: Calc, onBack: () -> Unit) {
                     val st = startSteps.toIntOrNull() ?: 3000
                     Repo.update {
                         this.name = name.trim().ifBlank { "Mamá" }
+                        this.female = female == "f"
                         this.startSteps = st
                         this.maxSteps = maxOf(maxSteps.toIntOrNull() ?: 9000, st)
                         this.pace = pace
@@ -306,6 +310,7 @@ fun AjustesScreen(r: Calc, onBack: () -> Unit) {
 @Composable
 fun SetupScreen() {
     var name by remember { mutableStateOf("") }
+    var female by remember { mutableStateOf("f") }
     var startSteps by remember { mutableStateOf("3000") }
     var maxSteps by remember { mutableStateOf("9000") }
     var pace by remember { mutableStateOf("normal") }
@@ -327,6 +332,8 @@ fun SetupScreen() {
         item {
             CardBox {
                 TextIn(name, { name = it }, "¿Cómo te llamas?")
+                Body("¿Para quién es?", Modifier.padding(top = 14.dp, bottom = 6.dp), bold = true)
+                Choice(listOf("f" to "Para ella", "m" to "Para él"), female) { female = it }
                 Body("¿Con cuántos pasos empezamos?", Modifier.padding(top = 14.dp), bold = true)
                 Body("Mejor empezar por debajo de lo que haces ahora: los primeros días tienen que ser victorias.", Modifier.padding(bottom = 6.dp), color = Muted, size = 14)
                 Choice(listOf(1500, 2000, 2500, 3000, 3500, 4000, 5000).map { it.toString() to fmt(it) }, startSteps) { startSteps = it }
@@ -347,7 +354,8 @@ fun SetupScreen() {
                     val today = LocalDate.now()
                     val kg = parseKg(w)
                     Repo.update {
-                        this.name = name.trim().ifBlank { "Mamá" }
+                        this.name = name.trim().ifBlank { if (female == "f") "Mamá" else "Papá" }
+                        this.female = female == "f"
                         this.startSteps = startSteps.toIntOrNull() ?: 3000
                         this.maxSteps = maxSteps.toIntOrNull() ?: 9000
                         this.pace = pace
