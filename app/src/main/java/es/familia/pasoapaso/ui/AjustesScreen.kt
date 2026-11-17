@@ -251,7 +251,7 @@ fun AjustesScreen(r: Calc, onBack: () -> Unit) {
         item {
             CardBox {
                 H3("🎁 Premios de la tienda")
-                Body("Pon premios que le hagan ilusión.", color = Muted, size = 14)
+                Body("Pon premios que le hagan ilusión. Como referencia: cumpliendo el reto se ganan unos 1.700-2.100 puntos por semana, y el escudo cuesta ${fmt(Content.SHIELD_COST)}.", color = Muted, size = 14)
                 rewards.forEachIndexed { i, rw ->
                     Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                         TextIn(rw.emoji, { v -> rewards[i] = rw.copy(emoji = v.take(4)) }, "", Modifier.width(64.dp))
@@ -264,10 +264,10 @@ fun AjustesScreen(r: Calc, onBack: () -> Unit) {
                 }
                 Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     BigButton("+ Añadir", PriSoft, Pri, Modifier.weight(1f)) {
-                        rewards.add(Reward("r" + System.currentTimeMillis(), "🎁", "Nuevo premio", 1000))
+                        rewards.add(Reward("r" + System.currentTimeMillis(), "🎁", "Nuevo premio", 3000))
                     }
                     BigButton("Guardar premios", modifier = Modifier.weight(1f)) {
-                        val list = rewards.map { it.copy(cost = maxOf(50, it.cost), name = it.name.ifBlank { "Premio" }) }
+                        val list = rewards.map { it.copy(cost = maxOf(100, it.cost), name = it.name.ifBlank { "Premio" }) }
                         Repo.update { this.rewards = list.toMutableList() }
                         UiBus.celebrate("🎁", "Guardado", "Premios actualizados.", "Vale")
                     }

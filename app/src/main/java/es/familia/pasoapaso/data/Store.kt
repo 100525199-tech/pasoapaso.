@@ -27,10 +27,10 @@ class AppState {
     var startWeight: Double? = null
     var targetWeight: Double? = null
     var rewards: MutableList<Reward> = mutableListOf(
-        Reward("r1", "🎬", "Elegir la peli o la serie del finde", 800),
-        Reward("r2", "🥐", "Desayuno fuera", 1200),
-        Reward("r3", "💆‍♀️", "Masaje o tarde de spa", 3000),
-        Reward("r4", "👟", "Zapatillas o ropa deportiva nueva", 5000)
+        Reward("r1", "🎬", "Elegir la peli o la serie del finde", 1500),
+        Reward("r2", "🥐", "Desayuno fuera", 2500),
+        Reward("r3", "💆‍♀️", "Masaje o tarde de spa", 6000),
+        Reward("r4", "👟", "Zapatillas o ropa deportiva nueva", 12000)
     )
 
     val days = mutableMapOf<String, Int>()
@@ -115,10 +115,15 @@ class AppState {
             s.startWeight = if (o.isNull("startWeight")) null else o.optDouble("startWeight")
             s.targetWeight = if (o.isNull("targetWeight")) null else o.optDouble("targetWeight")
             o.optJSONArray("rewards")?.let { a ->
+                // Precios antiguos de los premios por defecto -> precios nuevos (escudo a 1.200)
+                val upgrade = mapOf("r1" to (800 to 1500), "r2" to (1200 to 2500), "r3" to (3000 to 6000), "r4" to (5000 to 12000))
                 val list = mutableListOf<Reward>()
                 for (i in 0 until a.length()) {
                     val r = a.getJSONObject(i)
-                    list.add(Reward(r.optString("id"), r.optString("e", "🎁"), r.optString("name"), r.optInt("cost", 1000)))
+                    val id = r.optString("id")
+                    var cost = r.optInt("cost", 1000)
+                    upgrade[id]?.let { (old, new) -> if (cost == old) cost = new }
+                    list.add(Reward(id, r.optString("e", "🎁"), r.optString("name"), cost))
                 }
                 s.rewards = list
             }
